@@ -1,5 +1,5 @@
-# Welcome to the PHPFramework wiki
-_Currently picking a better name._
+**Welcome to the PHPFramework wiki**
+<sub>_(Currently picking a better name)_</sub>
 
 This page contains a short explaination of the general idea.
 
@@ -7,7 +7,7 @@ Please visit the [[Introduction]] page if you want to
 learn how to use the framework.
 
 
-## The project
+# The project
 
 The project was initially created because i wanted to use a
 framework, but didn't want to choose one. It also served as an
@@ -24,7 +24,7 @@ find any major flaws that i've missed.**
 **Testing and feedback are very appreciated.**
 
 
-## Security
+# Security
 
 It should not be a surprise that i don't have any actual education
 on cybersecurity matters (i'm still a student).
@@ -42,7 +42,7 @@ developing anything:
 * [PHP The Right Way](https://phptherightway.com/)
 
 
-## Feedback and Contribution
+# Feedback and Contribution
 
 If you happen to have any feedback, interesting ideas or want
 to contribute, feel free to open an issue or a pull request.
@@ -55,7 +55,7 @@ current design or my plans for the future of the project, and
 discussing them in advance will prevent unnecessary time waste.
 
 
-## Licensing
+# Licensing
 
 Current license is GPL-3.0
 
