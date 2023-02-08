@@ -3,7 +3,7 @@ _Currently picking a better name._
 
 This page contains a short explaination of the general idea.
 
-Please visit the [Introduction](Introduction.md) page if you want to
+Please visit the [[Introduction]] page if you want to
 learn how to use the framework.
 
 
