@@ -66,6 +66,16 @@ Further descriptions about the Routing system can be found in
 
 # The ORM system
 
+> Object–relational mapping (ORM, O/RM, and O/R mapping tool) in
+> computer science is a programming technique for converting data
+> between a relational database and the heap of an object-oriented
+> programming language. This creates, in effect, a virtual object
+> database that can be used from within the programming language.
+<sub>[Wikipedia](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping)</sub>
+
+
+
+
 
 # The Template system
 
