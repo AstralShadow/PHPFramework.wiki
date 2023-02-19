@@ -7,6 +7,18 @@ The project has 3 main parts:
 _It should remind you of MVC._
 
 
+## Naming files and using namespaces
+The framework resides inside the `\Core` namespace.
+The directory structure for classes that would be autoloaded
+<sub>_(strongly recommended for all classes)_</sub> should follow
+the `\(<Namespace>\)*<Class Name>.php` format. (case sensitive)
+
+Therefore creating a project begins with:
+    git init
+    git submodule add https://github.com/AstralShadow/PHPFramework.git Core
+_I strongly recommend using git to manage your projects._
+
+
 # The Routing system
 
 The routing system parses the accessed URL and HTTP method
