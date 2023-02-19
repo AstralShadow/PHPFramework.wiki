@@ -74,6 +74,22 @@ Further descriptions about the Routing system can be found in
 <sub>[Wikipedia](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping)</sub>
 
 
+## Limitation notes
+
+Currently the ORM system supports only part of the MySQL syntax.
+It is being developed on as-needed basis, so i haven't added
+features i haven't needed. That being said, it should be sufficient
+for all common tasks.
+
+Database managment (creation and modification of database tables)
+has to be done manually. I strongly recommend storing all of your
+database modifications as `number_name_date.sql` somewhere in your
+application repository. The same applies for database creation files.
+
+> TODO Provide a few scripts to automatically apply migrations.
+
+
+
 
 
 
