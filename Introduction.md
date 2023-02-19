@@ -1,10 +1,10 @@
 # Base concepts
 
 The project has 3 main parts:
-* The Routing system
-* The ORM system
+* The Routing system handles requests
+* The ORM system provides interface to MySQL database
 * The HTML formatting system (aka Template system)
-_It might remind you a bit of MVC._
+_It should remind you of MVC._
 
 
 # The Routing system
