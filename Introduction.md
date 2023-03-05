@@ -236,5 +236,137 @@ in the example projects list in README.md
 
 # The Template system
 
+Templtaes are files that can have variables provided from modules
+in them. Templates are most commonly html files, but can be other
+text resource types as well.
+
+Templates are contained inside the `Templates/` directory.
+
+An example of a template `Templates/welcome.html` would be:
+    <!DOCTYPE html>
+    <html>
+        <head>
+            <meta charset="utf-8">
+            <title>${title}</title>
+        </head>
+        <body>
+            <h1> Welcome to ${title}! </h1>
+        </body>
+    </html>
+
+And a module using it:
+    <?php
+
+    namespace Extend;
+    use Core\Responses\TemplateResponse;
+
+    class Welcome
+    {
+        #[GET]
+        public static function index()
+        {
+            $response = new TemplateResponse(file: "welcome.html");
+            $response->setValue("title", "My page");
+            return response;
+        }
+    }
+
+
+## Default values
+The syntax for setting a default variable value is `${varname=default_value}`
+
+Variables that don't have default value set have `$varname` as default value.
+
+
+## Commands
+
+Aside from variables, the Template preprocessor also supports a
+few commands. They have the common syntax `${command:value}`
+
+Currently there are two of them, with two aliases for each.
+
+
+### Resource paths
+
+With html being abstracted from application logic it's often
+possible that the same html template gets returned for paths with
+different depth.
+(Example: `layout.html` can be used both in `/home` and `/res/2`)
+
+This means that having relative resource paths in `layout.html`
+won't work. We can't expect something like `img/logo.png` to be
+found both from `/home` and `/res/2`. Usually a solution would be
+to use `/img/logo.png` instead.
+
+Sadly, this forces our webapp to reside on the `/` uri of the
+domain. This isn't really an issue, as most apps do so, but i do
+like proxy forwarding my apps as `https://example.com/app1/`.
+
+My solution to this was adding the `path:` (alias is `resource:`)
+command. The template preprocessor will automatically prepend
+the needed count of '../' to the path argument, creating a relative
+resource path that is correct for the currently visited URL.
+
+All resources should be stored in `Resources/`. The `path:`
+directive prepends this to the resource path.
+This is done for the sake of keeping resources separate from the
+application.
+
+For example using `${path:img/logo.png}` works like:
+ * when loaded in `/home` resolves to `Resources/img/logo.png`
+ * when loaded in `/res/2` resolves to `../Resources/img/logo.png`
+
+_I still have a few concerns on how would the framework detect
+which directory does it reside in relative to the current path._
+
+
+### Nested templates
+
+Templates have one more feature - they let you include other
+templates inside them. This has multiple uses, the most obvious
+being not repeating commonly used code.
+
+The command for this is `${include:file}`, with `${parse:file}`
+being a shorter alternative.
+
+The following example inserts `header.html` and `footer.html`
+around the `div#container` element:
+    <!DOCTYPE html>
+    <html>
+        <head>
+            ...
+        </head>
+        <body>
+            ${include:header.html}
+            <div id="container">
+                ...
+            </div>
+            ${parse:footer.html}
+        </body>
+    </html>
+
+If any of the included files has any variables or commands, the
+Template preprocessor will parse them as well.
+
+
+## Nested template preprocessor directives
+
+The preprocessor parses nested `${...}` directives.
+
+This opens up a bunch of injection issues, so one should **NOT**
+put user input inside `${}` unless entirely sure that this
+doesn't cause a potential security issue.
+
+
+ * Allows dynamically including a different templates based on
+   variables
+
+
+## Security issues
+
+**Currently one has to make sure to validate any user input placed
+in templates. The template system is getting reworked at the moment
+to fix a few major security issues.**
+
 
 
