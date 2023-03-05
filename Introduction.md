@@ -73,9 +73,8 @@ An example of a module would be:
 Further descriptions about the Routing system can be found in
  * [[Routers]]
  * [[Module Annotations]]
- * [[The Request Class]]
+ * [[The Request Object]]
  * [[The RequestResponse Classes]]
-
 
 
 # The ORM system
