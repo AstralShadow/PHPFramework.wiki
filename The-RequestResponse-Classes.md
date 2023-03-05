@@ -22,8 +22,8 @@ do mock calls to request handlers without affecting the output to the
 user.
 
 You should also read:
-    * [[The Request Object]]
-    * [[Cookies]]
+ * [[The Request Object]]
+ * [[Cookies]]
 
 
 Here are descriptions of the provided classes that implement
@@ -87,8 +87,10 @@ It takes both an HTTP status code and a template file as arguments.
 As the `RequestResponse` interface forces the status code to be the
 first argument and to be constructable without arguments
 it is recommended to set these variables by name.
-    new TemplateResponse(file: "index.html");
-    new TemplateResponse(file: "forbidden.html", code: 403);
+```php
+new TemplateResponse(file: "index.html");
+new TemplateResponse(file: "forbidden.html", code: 403);
+```
 
 Some interesting methods in the `TemplateResponse` class are:
  * `setValue(string $name, string $value)`

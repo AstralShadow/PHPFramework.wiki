@@ -15,8 +15,10 @@ The directory structure for classes that would be autoloaded
 the `\(<Namespace>\)*<Class Name>.php` format. (case sensitive)
 
 Therefore creating a project begins with:
-    git init
-    git submodule add https://github.com/AstralShadow/PHPFramework.git Core
+```bash
+git init
+git submodule add https://github.com/AstralShadow/PHPFramework.git Core
+```
 _I strongly recommend using git (or similar) to manage your projects._
 
 
@@ -32,43 +34,44 @@ proper handler. Handlers are static methods contained in Modules
 and have attributes that tell the Routing system when to pick them.
 
 An example of a module would be:
+```php
+// A bunch of use statements omitted
 
-    // A bunch of use statements omitted
-
-    class Home
+class Home
+{
+    #[GET]
+    public static function index()
     {
-        #[GET]
-        public static function index()
-        {
-            // Handles requests to root path
+        // Handles requests to root path
 
-            // Do something and return a RequestResponse
-        }
-
-        #[GET("/app")]
-        #[GET("/app/{id}")]
-        public static function myAppFunction(Request $req)
-        {
-            // Handles requests to /app and /app/<id>
-
-            // Use req to access more data about the request
-            //  such as the value of id in the path
-            if($req->var("id") != null) {
-                // You can use $req->id, but it will
-                //  throw an exception when processing "/app"
-                // Accessing trough var() returns null instead
-                $req->id;
-            }
-
-            // Return a RequestResponse
-        }
-
-        #[Fallback]
-        public static function notFound()
-        {
-            return new ApiResponse(404);
-        }
+        // Do something and return a RequestResponse
     }
+
+    #[GET("/app")]
+    #[GET("/app/{id}")]
+    public static function myAppFunction(Request $req)
+    {
+        // Handles requests to /app and /app/<id>
+
+        // Use req to access more data about the request
+        //  such as the value of id in the path
+        if($req->var("id") != null) {
+            // You can use $req->id, but it will
+            //  throw an exception when processing "/app"
+            // Accessing trough var() returns null instead
+            $req->id;
+        }
+
+        // Return a RequestResponse
+    }
+
+    #[Fallback]
+    public static function notFound()
+    {
+        return new ApiResponse(404);
+    }
+}
+```
 
 
 Further descriptions about the Routing system can be found in
@@ -213,8 +216,8 @@ As this proves to be an issue and a drawback, the
 
 The `TraceLazyLoad` attribute can be added to T1. It takes 2
 attributes:
-    * The full name of the model that provides the method (T2)
-    * The name of the provided method
+ * The full name of the model that provides the method (T2)
+ * The name of the provided method
 When one of the methods described with `TraceLazyLoad` gets called,
 the system will automatically load the T2 class if not loaded yet.
 
@@ -252,33 +255,37 @@ text resource types as well.
 Templates are contained inside the `Templates/` directory.
 
 An example of a template `Templates/welcome.html` would be:
-    <!DOCTYPE html>
-    <html>
-        <head>
-            <meta charset="utf-8">
-            <title>${title}</title>
-        </head>
-        <body>
-            <h1> Welcome to ${title}! </h1>
-        </body>
-    </html>
+```html
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>${title}</title>
+    </head>
+    <body>
+        <h1> Welcome to ${title}! </h1>
+    </body>
+</html>
+```
 
 And a module using it:
-    <?php
+```php
+<?php
 
-    namespace Extend;
-    use Core\Responses\TemplateResponse;
+namespace Extend;
+use Core\Responses\TemplateResponse;
 
-    class Welcome
+class Welcome
+{
+    #[GET]
+    public static function index()
     {
-        #[GET]
-        public static function index()
-        {
-            $response = new TemplateResponse(file: "welcome.html");
-            $response->setValue("title", "My page");
-            return response;
-        }
+        $response = new TemplateResponse(file: "welcome.html");
+        $response->setValue("title", "My page");
+        return response;
     }
+}
+```
 
 
 ## Default values
@@ -341,19 +348,21 @@ being a shorter alternative.
 
 The following example inserts `header.html` and `footer.html`
 around the `div#container` element:
-    <!DOCTYPE html>
-    <html>
-        <head>
+```html
+<!DOCTYPE html>
+<html>
+    <head>
+        ...
+    </head>
+    <body>
+        ${include:header.html}
+        <div id="container">
             ...
-        </head>
-        <body>
-            ${include:header.html}
-            <div id="container">
-                ...
-            </div>
-            ${parse:footer.html}
-        </body>
-    </html>
+        </div>
+        ${parse:footer.html}
+    </body>
+</html>
+```
 
 If any of the included files has any variables or commands, the
 Template preprocessor will parse them as well.
