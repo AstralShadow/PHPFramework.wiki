@@ -8,6 +8,7 @@ _It should remind you of MVC._
 
 
 ## Naming files and using namespaces
+
 The framework resides inside the `\Core` namespace.
 The directory structure for classes that would be autoloaded
 <sub>_(strongly recommended for all classes)_</sub> should follow
@@ -94,6 +95,7 @@ A model represets a single table in the database.
 
 
 ## Table names and primary keys
+
 Models have to be described using the `Core\Attributes\Table`
 attribute, which takes the table name in the database as first and
 only argument, and `Core\Attributes\PrimaryKey`, which takes one or
@@ -103,6 +105,7 @@ object storage and all non-search queries operate with primary keys._
 
 
 ## Data fields
+
 Models contain public (or protected) fields for every column in the
 table they represent. Private fields are not accessed by
 `Core\Entity` and can be used to store state that would get
@@ -121,17 +124,20 @@ access the objects by calling `Model::get(...$key_values)`.
 
 
 ## Model logic
+
 Any specific operations with model data should be implemented as a
 method. This way one can store both data and logic together.
 
 
 ## Creating objects / Inserting data
+
 Inserting a new database entry happens when constructing an object.
 If data initialization is required the model constructor has to
 explictly call `parent::__construct()` after populating all needed fields.
 
 
 ## Modifying objects
+
 The public method `save()` saves any changes in the data fields.
 One has to call it after modifying an object to store the
 modifications.
@@ -144,6 +150,7 @@ creation._
 
 
 ## Reloading objects
+
 Once fetched from database _(including after being created)_,
 objects are cached. In general this is good, because it removes
 unneeded queries, but in some cases (such as SSE) reloading is
@@ -157,6 +164,7 @@ To update an object call `$object->load();`.
 
 
 ## Deleting objects
+
 The `Core\Entity` class provides a static `delete` method which
 takes either an instance of the model or all id-s of the
 entry being deleted.
@@ -169,6 +177,7 @@ decide to not delete entries._
 
 
 ## Searching objects
+
 The `Core\Entity` class provides a static `find(array $conditions)`
 method to every Model. The `$conditions` argument is a named array
 containing `"field_name" => value` pairs. Querying with `[]`
@@ -180,6 +189,7 @@ be fixed, but for now refrain from using unneeded calls to find()**
 
 
 ## Traceable fields (One-to-Many)
+
 For easier work with One-to-Many relations the attribute
 `Core\Attributes\Traceable` was introduced.
 This attribute can be set only for fields of type that inherits
@@ -272,6 +282,7 @@ And a module using it:
 
 
 ## Default values
+
 The syntax for setting a default variable value is `${varname=default_value}`
 
 Variables that don't have default value set have `$varname` as default value.
