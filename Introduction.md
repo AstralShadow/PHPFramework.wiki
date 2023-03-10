@@ -4,6 +4,7 @@ The project has 3 main parts:
 * The Routing system handles requests
 * The ORM system provides interface to MySQL database
 * The HTML formatting system (aka Template system)
+
 _It should remind you of MVC._
 
 
