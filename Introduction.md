@@ -299,7 +299,8 @@ Variables that don't have default value set have `$varname` as default value.
 ## Commands
 
 Aside from variables, the Template preprocessor also supports a
-few commands. They have the common syntax `${command:value}`
+few commands. They have the common syntax
+`${command:value=default_value}`
 
 Currently there are two of them, with two aliases for each.
 
@@ -371,22 +372,40 @@ Template preprocessor will parse them as well.
 
 ## Nested template preprocessor directives
 
-The preprocessor parses nested `${...}` directives.
+The preprocessor can parse nested `${...}` directives.
+They are useful for a series of stuff, for example:
 
-This opens up a bunch of injection issues, so one should **NOT**
-put user input inside `${}` unless entirely sure that this
-doesn't cause a potential security issue.
+ * Complex default values:
+  `${name=${first_name} ${second_name}}`
+
+ * Selection between used variables:
+  `${${name_filed}=Unnamed}` which can let you select between
+   `nick` and `username` by setting `name_field`
 
 
- * Allows dynamically including a different templates based on
-   variables
+## Tips and Tricks
+
+### Including a section based on permissions
+Using something as `${parse:can_edit=edit.html}` one can permit or
+disable editing with the following code block:
+```php
+    if(!$user->canEdit)
+        $page->setValue("can_edit", "");
+```
 
 
-## Security issues
+## Template Macros
 
-**Currently one has to make sure to validate any user input placed
-in templates. The template system is getting reworked at the moment
-to fix a few major security issues.**
+Macros are a bit more wild that what you've seen so far.
+They are just like variables, except you can actually inject more
+`${...}` tags in them and they get parsed.
 
+This can be done using the `setMacro(string $name, $value)` or
+`setMacros(array $key_value_pairs)` methods.
+
+**You being able to inject code means that anyone who
+can write there can inject code!!!**
+
+**DO NOT PUT USER INPUT AS macro**
 
 
