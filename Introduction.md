@@ -375,23 +375,21 @@ Template preprocessor will parse them as well.
 The preprocessor can parse nested `${...}` directives.
 They are useful for a series of stuff, for example:
 
- * Complex default values:
-  `${name=${first_name} ${second_name}}`
-
  * Selection between used variables:
   `${${name_filed}=Unnamed}` which can let you select between
    `nick` and `username` by setting `name_field`
 
+ * Complex default values such as
+  `${name=${first_name} ${second_name}}`
+  which you should not do, see below.
 
-## Tips and Tricks
 
-### Including a section based on permissions
-Using something as `${parse:can_edit=edit.html}` one can permit or
-disable editing with the following code block:
-```php
-    if(!$user->canEdit)
-        $page->setValue("can_edit", "");
-```
+For security sake (or rather, keeping all vulnerabilities at one
+place), the template preprocessor will only substitute nested
+variables with macros.
+
+This is done because once the nested tag gets processed, it will
+then get parsed again as part of the one that was wrapping it.
 
 
 ## Template Macros
@@ -406,6 +404,30 @@ This can be done using the `setMacro(string $name, $value)` or
 **You being able to inject code means that anyone who
 can write there can inject code!!!**
 
-**DO NOT PUT USER INPUT AS macro**
+**!!! DO NOT PUT USER INPUT AS MACROS !!!**
 
+_You have been warned._
+
+
+## Tips and Tricks
+
+### Creating a common \_layout.html page.
+
+For example check
+[\_layout.html](https://github.com/AstralShadow/warehouse-web/blob/main/Templates/shared/_layout.html)
+used in
+[this method](https://github.com/AstralShadow/warehouse-web/blob/main/Extend/layoutResponseFactory.php)
+in one of my projects.
+
+### Including a section based on permissions
+
+By using something as `${parse:can_edit=edit.html}` you can
+show or hide the editing section with the following code block:
+```php
+    if(!$user->canEdit)
+        $page->setValue("can_edit", "");
+```
+
+This block can happily stay in a template factory such as the one
+referenced above.
 
