@@ -146,7 +146,7 @@ The public method `save()` saves any changes in the data fields.
 One has to call it after modifying an object to store the
 modifications.
 
-_Calling the parent::__constructor() after initializing the data
+_Calling parent::__construct() after initializing the data
 fields saves a call to save(), as the data is being sent with the
 create query. You can also use a call to save instead, for example,
 if you need to know an auto_increment primary key to finish object
